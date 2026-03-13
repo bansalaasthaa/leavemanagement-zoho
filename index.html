@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoho</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/svg+xml" href="assets/zohologo.svg">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar__left">
+            <a href="#" class="navbar__item navbar__item--active">My Data</a>
+            <a href="#" class="navbar__item">Team</a>
+            <a href="#" class="navbar__item">Holidays</a>
+        </div>
+        <div class="navbar__right">
+            <div class="navbar__plus-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </div>
+            <div class="navbar__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <div class="navbar__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+            </div>
+            <div class="navbar__profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </div>
+    </nav>
+    <header class="header">
+        <ul class="header__list">
+            <li class="header__item">
+                <a href="#" class="header__link header__link--active">Leave Summary</a>
+            </li>
+            <li class="header__item">
+                <a href="#" class="header__link">Leave Balance</a>
+            </li>
+            <li class="header__item">
+                <a href="#" class="header__link">Leave Requests</a>
+            </li>
+            <li class="header__item">
+                <a href="#" class="header__link">Compensatory Request</a>
+            </li>
+            <li class="header__item">
+                <a href="#" class="header__link">Leave Grant</a>
+            </li>
+        </ul>
+    </header>
+
+    <main class="main-content">
+        <section class="summary-action-bar">
+            <div class="summary-action-bar__info">
+                <span class="summary-action-bar__stat">Leave booked this year : <strong
+                        class="summary-action-bar__count" id="total-booked-count">0 day(s)</strong></span>
+                <span class="summary-action-bar__stat">Absent : <strong
+                        class="summary-action-bar__count">0</strong></span>
+            </div>
+
+            <div class="date-picker">
+                <div class="date-picker__box">
+                    <button class="date-picker__arrow date-picker__arrow--left">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="date-picker__arrow-icon">
+                            <path d="m15 18-6-6 6-6" class="date-picker__arrow-path"></path>
+                        </svg>
+                    </button>
+                    <div class="date-picker__calendar-icon">
+                        <img src="assets/calendar.svg.svg" alt="Calendar Icon" class="icon-calendar">
+                    </div>
+                    <button class="date-picker__arrow date-picker__arrow--right">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="date-picker__arrow-icon">
+                            <path d="m9 18 6-6-6-6" class="date-picker__arrow-path"></path>
+                        </svg>
+                    </button>
+                </div>
+                <span class="date-picker__range-text">01-Jan-2026 - 31-Dec-2026</span>
+            </div>
+
+            <div class="summary-action-bar__controls">
+                <div class="view-options">
+                    <button class="view-options__btn view-options__btn--active">
+                        <img src="assets/hamburger.svg" alt="List View" class="icon-action">
+                    </button>
+                    <button class="view-options__btn">
+                        <img src="assets/calendar.svg.svg" alt="Calendar View" class="icon-action">
+                    </button>
+                </div>
+                <button class="apply-btn" id="apply-leave-btn">Apply Leave</button>
+                <button class="more-btn">
+                    <img src="assets/dots.svg" alt="More" class="icon-dots">
+                </button>
+            </div>
+        </section>
+
+        <section class="cards-grid">
+            <div class="card">
+                <div class="card__header">
+                    <div class="card__icon-wrapper card__icon-wrapper--green">
+                        <span class="card__icon-text">CMP</span>
+                    </div>
+                    <h3 class="card__title">Compensatory Off</h3>
+                </div>
+                <div class="card__content">
+                    <div class="card__row">
+                        <span class="card__label">Available</span>
+                        <span class="card__value" id="comp-available">0</span>
+                    </div>
+                    <div class="card__row">
+                        <span class="card__label">Booked</span>
+                        <span class="card__value" id="comp-booked">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__header">
+                    <div class="card__icon-wrapper card__icon-wrapper--blue">
+                        <img src="assets/mydayy.svg" alt="My Day Icon" class="card__svg-icon card__svg-icon--large">
+                    </div>
+                    <h3 class="card__title">My Day</h3>
+                </div>
+                <div class="card__content">
+                    <div class="card__row">
+                        <span class="card__label">Available</span>
+                        <span class="card__value" id="myday-available">1</span>
+                    </div>
+                    <div class="card__row">
+                        <span class="card__label">Booked</span>
+                        <span class="card__value" id="myday-booked">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__header">
+                    <div class="card__icon-wrapper card__icon-wrapper--blue">
+                        <img src="assets/sun.svg.svg" alt="Sun Icon" class="card__svg-icon card__svg-icon--large">
+                    </div>
+                    <h3 class="card__title">Personal Time Off New</h3>
+                </div>
+                <div class="card__content">
+                    <div class="card__row">
+                        <span class="card__label">Available</span>
+                        <span class="card__value" id="personal-available">24</span>
+                    </div>
+                    <div class="card__row">
+                        <span class="card__label">Booked</span>
+                        <span class="card__value" id="personal-booked">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="leaves-container">
+            <div class="leaves-panel">
+                <div class="leaves-panel__header">
+                    <select class="custom-select-native" id="filter-upcoming">
+                        <option value="all">Upcoming Leaves & Holidays</option>
+                        <option value="leaves">Upcoming Leaves</option>
+                        <option value="holidays">Upcoming Holidays</option>
+                    </select>
+                </div>
+                <div class="leaves-panel__content">
+                    <div id="upcoming-leaves-container" class="data-grid">
+                        <!-- Upcoming Leaves injected here -->
+                    </div>
+                    <div id="upcoming-holidays-container" class="data-grid">
+                        <!-- Upcoming Holidays injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaves-panel">
+                <div class="leaves-panel__header">
+                    <select class="custom-select-native" id="filter-past">
+                        <option value="all">Past Leaves & Holidays</option>
+                        <option value="leaves">Past Leaves</option>
+                        <option value="holidays">Past Holidays</option>
+                    </select>
+                </div>
+                <div class="leaves-panel__content">
+                    <div id="past-leaves-container" class="data-grid">
+                        <!-- Past Leaves injected here -->
+                    </div>
+                    <div id="past-holidays-container" class="data-grid">
+                        <!-- Past Holidays injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="leave-modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title">Apply Leave</h2>
+                <button class="modal__close" id="close-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="leave-application-form" class="modal__form">
+                <div class="modal__body">
+                    <div class="leave-form">
+                        <div class="leave-form__section">
+                            <h3 class="leave-form__section-title">Leave</h3>
+                        </div>
+                        <div class="leave-form__content">
+                            <div class="form-group">
+                                <label class="form-group__label">Leave type <span
+                                        class="form-group__required">*</span></label>
+                                <div class="form-group__input-wrapper">
+                                    <select class="form-group__input" id="leave-type-select">
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="myday">My Day</option>
+                                        <option value="personal">Personal Time Off New</option>
+                                        <option value="compensatory">Compensatory off</option>
+                                    </select>
+                                    <span class="form-group__error-msg" id="error-leave-type"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label">Date <span
+                                        class="form-group__required">*</span></label>
+                                <div class="form-group__inline-inputs">
+                                    <div class="form-group__input-wrapper-icon">
+                                        <input type="date" class="form-group__input" id="leave-date-from">
+                                        <span class="form-group__error-msg" id="error-date-from"></span>
+                                    </div>
+                                    <div class="form-group__input-wrapper-icon">
+                                        <input type="date" class="form-group__input" id="leave-date-to">
+                                        <span class="form-group__error-msg" id="error-date-to"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label">Team Email ID</label>
+                                <input type="email" class="form-group__input" id="leave-email">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label"></label>
+                                <div class="form-group__input-wrapper">
+                                    <label class="form-group__checkbox-label">
+                                        <input type="checkbox" id="half-day-check" class="form-group__checkbox">
+                                        <span class="form-group__checkbox-text">Apply as Half Day</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-group__label">Reason for leave <span
+                                        class="form-group__required">*</span></label>
+                                <div class="form-group__input-wrapper">
+                                    <textarea class="form-group__textarea" id="leave-reason"></textarea>
+                                    <span class="form-group__error-msg" id="error-reason"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button type="submit" class="modal__btn modal__btn--submit" id="submit-leave">Submit</button>
+                    <button type="button" class="modal__btn modal__btn--cancel" id="cancel-leave">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

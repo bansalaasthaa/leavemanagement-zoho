@@ -1,0 +1,56 @@
+.date-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &__box {
+        display: flex;
+        align-items: center;
+        background: $color-white;
+        border: 1px solid $color-border;
+        border-radius: 6px;
+        padding: 4px;
+        box-shadow: 0 1px 2px rgba($color-black, 0.05);
+    }
+
+    &__arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        color: $color-primary;
+        transition: background 0.2s;
+        border-radius: 4px;
+
+        &__icon {
+            stroke-width: 3;
+        }
+    }
+
+    &__calendar-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 10px;
+        color: $color-text-muted;
+    }
+
+    &__range-text {
+        font-size: 15px;
+        font-weight: $font-medium;
+        color: $color-text;
+    }
+}
+
+.icon-calendar {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    opacity: 0.6;
+
+    &--small {
+        width: 14px;
+        height: 14px;
+    }
+}

@@ -1,0 +1,36 @@
+.header {
+    background-color: $color-white;
+    border-bottom: 1px solid $color-border;
+    padding: 0 20px;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &__list {
+        display: flex;
+        gap: 25px;
+        white-space: nowrap;
+    }
+
+    &__link {
+        display: block;
+        padding: 12px 0;
+        font-size: 14px;
+        font-weight: $font-regular;
+        color: $color-black;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $color-black;
+        }
+
+        &--active {
+            color: $color-black;
+            border-bottom: 2px solid $color-primary;
+        }
+    }
+}

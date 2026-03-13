@@ -1,0 +1,32 @@
+.apply-btn {
+    background-color: $color-primary;
+    color: $color-white;
+    padding: 8px 20px;
+    border-radius: 4px;
+}
+
+.more-btn {
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-dots,
+.icon-action {
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+}
+
+.icon-action {
+    transition: opacity 0.2s;
+}
+
+.view-options__btn--active .icon-action {
+    opacity: 1;
+}

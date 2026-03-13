@@ -1,0 +1,41 @@
+.leaves-panel {
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    padding: 15px;
+
+    &__header {
+        margin-bottom: 15px;
+    }
+
+    &__content {
+        max-height: 215px;
+        overflow-y: auto;
+        overflow-x: auto;
+        padding-right: 5px;
+
+        scrollbar-width: thin;
+        scrollbar-color: $color-border $color-grey-light;
+
+        &::-webkit-scrollbar {
+            height: 4px;
+        }
+    }
+}
+
+.custom-select-native {
+    padding: 6px 12px;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: 4px;
+    min-width: 220px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+
+    &:hover,
+    &:focus {
+        outline: none;
+        border-color: $color-primary;
+    }
+}

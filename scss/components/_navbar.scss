@@ -1,0 +1,83 @@
+.navbar {
+    background-color: $color-navbar-bg;
+    color: $color-white;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 14px;
+
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__item {
+        color: rgba($color-white, 0.8);
+        text-decoration: none;
+        font-weight: $font-regular;
+        transition: color 0.2s;
+        cursor: pointer;
+
+        &:hover {
+            color: $color-white;
+        }
+
+        &--active {
+            color: $color-white;
+            font-weight: $font-medium;
+        }
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+
+        @include mobile {
+            gap: 12px;
+        }
+    }
+
+    &__plus-btn {
+        background-color: $color-primary;
+        color: $color-white;
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    &__icon {
+        color: rgba($color-white, 0.8);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
+    &__profile {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba($color-white, 0.2);
+        cursor: pointer;
+        color: rgba($color-white, 0.8);
+    }
+}

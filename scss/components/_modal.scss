@@ -1,0 +1,233 @@
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    &--open {
+        display: flex;
+    }
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba($color-black, 0.4);
+    }
+
+    &__container {
+        position: relative;
+        background-color: $color-bg;
+        width: 90%;
+        max-width: 900px;
+        max-height: 90vh;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: $shadow-main;
+    }
+
+    &__header {
+        background-color: $color-white;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__close {
+        color: $color-text-muted;
+        padding: 4px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+    &__body {
+        padding: 20px;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+    }
+
+    &__footer {
+        background-color: $color-white;
+        padding: 12px 20px;
+        display: flex;
+        gap: 10px;
+        border-top: 1px solid $color-border;
+        flex-shrink: 0;
+        z-index: 10;
+    }
+
+    &__btn {
+        padding: 8px 16px;
+        border-radius: 4px;
+
+        &--submit {
+            background-color: $color-primary;
+            color: $color-white;
+        }
+
+        &--cancel {
+            background-color: $color-white;
+            border: 1px solid $color-border;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+.leave-form {
+    background-color: $color-white;
+    border-radius: 4px;
+    border: 1px solid $color-border;
+    overflow: hidden;
+
+    &__section {
+        background-color: $color-white;
+        padding: 15px 20px;
+        border-bottom: 1px solid $color-grey-light;
+    }
+
+    &__content {
+        padding: 25px 20px;
+    }
+}
+
+.form-group {
+    display: flex;
+    margin-bottom: 20px;
+    align-items: flex-start;
+
+    @include mobile {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__label {
+        width: 150px;
+        color: $color-text-muted;
+        padding-top: 10px;
+
+        @include mobile {
+            width: 100%;
+            padding-top: 0;
+        }
+    }
+
+    &__required {
+        color: $color-error;
+        margin-left: 2px;
+    }
+
+    &__input-wrapper {
+        flex: 1;
+        position: relative;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    &__inline-inputs {
+        display: flex;
+        gap: 15px;
+        flex: 1;
+        width: 100%;
+
+        @include mobile {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+    &__input-wrapper-icon {
+        position: relative;
+        flex: 1;
+        max-width: 242px;
+        width: 100%;
+
+        @include mobile {
+            max-width: 100%;
+        }
+    }
+
+    &__input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid $color-border;
+        border-radius: 4px;
+        transition: border-color 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: $color-primary;
+        }
+
+        &--error {
+            border-color: rgba($color-error, 0.5) !important;
+        }
+    }
+
+    &__textarea {
+        flex: 1;
+        max-width: 500px;
+        width: 100%;
+        height: 100px;
+        padding: 10px 12px;
+        border: 1px solid $color-border;
+        border-radius: 4px;
+        resize: none;
+        transition: border-color 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: $color-primary;
+        }
+
+        &--error {
+            border-color: rgba($color-error, 0.5) !important;
+        }
+    }
+
+    &__error-msg {
+        display: block;
+        color: $color-error;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    &__checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    &__checkbox {
+        width: 16px;
+        height: 16px;
+    }
+
+    &__checkbox-text {
+        color: $color-text;
+    }
+}
+
+select.form-group__input {
+    background-color: $color-white;
+}
